@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@android:id/background" android:layout_width="match_parent" android:layout_height="match_parent" android:background="#1d1826">
+<ImageView android:id="@+id/escena" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="centerCrop" android:importantForAccessibility="no"/>
+<LinearLayout android:id="@+id/caja" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical">
+<TextView android:id="@+id/hueco_arriba" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:visibility="gone"/>
+<LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+<TextView android:id="@+id/numero" android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFamily="sans-serif-condensed" android:textStyle="bold" android:textColor="#FFFFFF" android:includeFontPadding="false" android:layout_marginEnd="8dp"/>
+<TextView android:id="@+id/cuando" android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFamily="sans-serif-medium" android:textStyle="normal" android:textColor="#FFFFFF" android:includeFontPadding="false" android:text="Esta semana" android:singleLine="true"/>
+</LinearLayout>
+<TextView android:id="@+id/titulo" android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFamily="sans-serif-condensed" android:textStyle="bold" android:textColor="#FFFFFF" android:includeFontPadding="false" />
+<TextView android:id="@+id/sobre" android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFamily="sans-serif" android:textStyle="normal" android:textColor="#FFFFFF" android:includeFontPadding="false" />
+<TextView android:id="@+id/hueco" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"/>
+<LinearLayout android:layout_width="wrap_content" android:layout_height="36dp" android:orientation="horizontal" android:gravity="center_vertical">
+<TextView android:id="@+id/p1" android:layout_width="wrap_content" android:layout_height="36dp" android:layout_marginEnd="6dp" android:background="@drawable/pastilla" android:fontFamily="sans-serif-condensed" android:textStyle="bold" android:textColor="#FFFFFF" android:gravity="center" android:paddingStart="12dp" android:paddingEnd="12dp" android:singleLine="true"/>
+<TextView android:id="@+id/p2" android:layout_width="wrap_content" android:layout_height="36dp" android:layout_marginEnd="6dp" android:background="@drawable/pastilla" android:fontFamily="sans-serif-condensed" android:textStyle="bold" android:textColor="#FFFFFF" android:gravity="center" android:paddingStart="12dp" android:paddingEnd="12dp" android:singleLine="true"/>
+<TextView android:id="@+id/donde" android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFamily="sans-serif-medium" android:textStyle="normal" android:textColor="#FFFFFF" android:includeFontPadding="false" android:layout_marginEnd="10dp" android:singleLine="true"/>
+<TextView android:id="@+id/vista" android:layout_width="wrap_content" android:layout_height="36dp" android:layout_marginEnd="0dp" android:background="@drawable/pastilla_hueca" android:fontFamily="sans-serif-condensed" android:textStyle="bold" android:textColor="#FFFFFF" android:gravity="center" android:paddingStart="12dp" android:paddingEnd="12dp" android:singleLine="true"/>
+</LinearLayout>
+</LinearLayout>
+</FrameLayout>

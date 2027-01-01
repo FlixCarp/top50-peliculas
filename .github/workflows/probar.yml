@@ -1,0 +1,24 @@
+name: Probar la app
+on: {push: {branches: [app-android], paths: ['pruebas/top50.apk', 'pruebas/probar.sh', '.github/**']}}
+permissions: {contents: write}
+jobs:
+  probar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Emulador
+        run: |
+          sudo chmod 666 /dev/kvm || true
+          T=$ANDROID_HOME/cmdline-tools/latest/bin
+          yes | $T/sdkmanager "system-images;android-34;google_apis;x86_64" emulator platform-tools >/dev/null || true
+          echo no | $T/avdmanager create avd -n t -k "system-images;android-34;google_apis;x86_64" -d pixel_6 --force
+          nohup $ANDROID_HOME/emulator/emulator -avd t -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -memory 3072 > /tmp/emu.log 2>&1 &
+          timeout 400 $ANDROID_HOME/platform-tools/adb wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done'
+      - name: Pruebas
+        run: export PATH=$PATH:$ANDROID_HOME/platform-tools; timeout 900 bash pruebas/probar.sh > /tmp/r.txt 2>&1 || true
+      - name: Guardar
+        if: always()
+        run: |
+          mkdir -p pruebas/salida; cp /tmp/r.txt /tmp/*.png pruebas/salida/ || true; tail -50 /tmp/emu.log > pruebas/salida/emu.txt || true
+          git config user.name Claude; git config user.email noreply@anthropic.com; git add pruebas/salida; git commit -qm "Resultado de las pruebas"; git push
