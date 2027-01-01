@@ -63,6 +63,71 @@ final class Datos {
         catch (Exception e) { throw new IllegalStateException(e); }
     }
 
+    /** Las 50 películas con todas sus plataformas; null si el texto no tiene la forma esperada. */
+    static JSONArray peliculas(String s) {
+        try {
+            JSONArray l = new JSONObject(s).getJSONArray("peliculas");
+            if (l.length() != 50) return null;
+            for (int i = 0; i < 50; i++) {
+                if (l.getJSONObject(i).getInt("r") != i + 1) return null;
+                JSONArray p = l.getJSONObject(i).getJSONArray("p");
+                for (int k = 0; k < p.length(); k++) if (!p.getJSONArray(k).getString(2).matches("https?://.+")) return null;
+            }
+            return l;
+        } catch (Exception e) { return null; }
+    }
+
+    static JSONArray peliculas(Context c) {
+        try {
+            JSONArray l = peliculas(texto(c, "disponibilidad.json"));
+            return l != null ? l : peliculas(new String(leer(c.getAssets().open("web/disponibilidad.json")), "UTF-8"));
+        } catch (IOException e) { throw new IllegalStateException(e); }
+    }
+
+    static JSONArray jerarquia(Context c) {
+        try { return new JSONArray(new String(leer(c.getAssets().open("jerarquia.json")), "UTF-8")); }
+        catch (Exception e) { throw new IllegalStateException(e); }
+    }
+
+    /** 0 incluida en la suscripción o gratis, 1 alquiler, 2 solo con un plan añadido, 3 compra */
+    static int clase(String modo) { return modo.matches("(Suscripción|Gratis).*") ? 0 : modo.startsWith("Plan") ? 2 : modo.startsWith("Compra") ? 3 : 1; }
+
+    /** Las dos mejores opciones: primero lo incluido, luego alquiler, y dentro de cada grupo por calidad. */
+    static JSONArray dos(JSONArray p, JSONArray jerarquia) {
+        int[] nota = new int[p.length()];
+        for (int i = 0; i < nota.length; i++) {
+            JSONArray x = p.optJSONArray(i);
+            int q = 99;
+            for (int k = 0; k < jerarquia.length(); k++) if (jerarquia.optString(k).equals(x.optString(0))) q = k;
+            nota[i] = clase(x.optString(1)) * 100 + q;
+        }
+        JSONArray o = new JSONArray();
+        while (o.length() < Math.min(2, nota.length)) {
+            int m = 0;
+            for (int i = 1; i < nota.length; i++) if (nota[i] < nota[m]) m = i;
+            o.put(p.optJSONArray(m)); nota[m] = Integer.MAX_VALUE;
+        }
+        return o;
+    }
+
+    static JSONArray botones(Context c) {
+        JSONArray l = peliculas(c), j = jerarquia(c), o = new JSONArray();
+        for (int i = 0; i < 50; i++) o.put(dos(l.optJSONObject(i).optJSONArray("p"), j));
+        return o;
+    }
+
+    /** Para el widget: [nombre, enlace]. Si hay algo incluido, solo eso; si no, el alquiler o la compra. */
+    static String[][] enlaces(JSONArray dos) {
+        java.util.List<String[]> l = new java.util.ArrayList<String[]>();
+        int primera = dos.length() == 0 ? 0 : clase(dos.optJSONArray(0).optString(1));
+        for (int i = 0; i < dos.length(); i++) {
+            JSONArray x = dos.optJSONArray(i);
+            if (clase(x.optString(1)) != primera) continue;
+            l.add(new String[]{(i == 0 && primera == 1 ? "Alquilar en " : i == 0 && primera == 3 ? "Comprar en " : "") + x.optString(0) + (x.optString(1).contains("canal en Prime") ? " en Prime Video" : ""), x.optString(2)});
+        }
+        return l.toArray(new String[0][]);
+    }
+
     /** [título, descripción, acento, fondo] */
     static JSONArray ficha(Context c, int r) {
         try { return new JSONArray(new String(leer(c.getAssets().open("films.json")), "UTF-8")).getJSONArray(r - 1); }

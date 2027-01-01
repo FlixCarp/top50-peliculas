@@ -44,11 +44,12 @@ public class Novedades extends JobService {
     @Override public boolean onStopJob(JobParameters p) { return true; }
 
     static void bajar(Context c) throws IOException {
-        String agenda = pedirTexto("semana.json"), web = pedirTexto("index.html");
-        if (!Datos.agendaBuena(agenda) || Web.adaptar(web, "") == null) throw new IOException("contenido inesperado");
+        String agenda = pedirTexto("semana.json"), web = pedirTexto("index.html"), pelis = pedirTexto("disponibilidad.json");
+        if (!Datos.agendaBuena(agenda) || Datos.peliculas(pelis) == null || Web.adaptar(web, "") == null) throw new IOException("contenido inesperado");
         boolean cambia = !web.equals(Datos.texto(c, "index.html"));
         guardar(c, "index.html", web);
         guardar(c, "semana.json", agenda);
+        guardar(c, "disponibilidad.json", pelis);
         Datos.prefs(c).edit().putLong("bajado", System.currentTimeMillis()).putBoolean("recargar", cambia || Datos.prefs(c).getBoolean("recargar", false)).commit();
         android.util.Log.i("Top50", "Novedades al dia, cambia=" + cambia);
     }

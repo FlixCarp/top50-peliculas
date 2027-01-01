@@ -11,11 +11,11 @@ adb logcat -c; adb shell am start -W -n $P/.Principal; sleep 15; foto 01-inicio;
 adb logcat -d | grep -A25 "FATAL EXCEPTION" | head -60
 tocar "Lista"; foto 02-lista; tocar "Resurrection: vista"; foto 03-lista-marcada; prefs
 adb shell input keyevent BACK; sleep 2; foto 04-atras
-tocar "Poner el widget"; foto 05-pedir-widget; tocar "Add to home|Add automatically|Añadir"; sleep 3
-adb shell input keyevent HOME; sleep 5; foto 06-widget; ver; grep $P /tmp/u.xml | grep -oE '(text|content-desc|bounds)="[^"]+"' | tr '\n' ' '; echo
-tocar "Marcar"; foto 07-widget-vista; prefs
+tocar "Buscar"; adb shell input keyevent BACK; adb shell input swipe 500 1900 500 300 200; sleep 2; foto 05-pelicula
+echo "--- widget"; adb install -r pruebas/con-prueba.apk; adb shell am start -n $P/.Prueba; sleep 5; foto 06-pedir; tocar "Add to home|Add automatically"; sleep 2
+adb shell input keyevent HOME; sleep 6; foto 07-widget; ver; grep $P /tmp/u.xml | grep -oE '(text|content-desc|bounds)="[^"]+"' | tr '\n' ' '; echo
 tocar "Abrir "; sleep 6; foto 08-plataforma; adb shell dumpsys activity activities | grep -m4 -E "ResumedActivity|dat="
-adb shell input keyevent HOME; sleep 2; tocar "Obsession\"|Hamnet\""; sleep 4; foto 09-abre-pelicula
+adb shell input keyevent HOME; sleep 2; tocar "Esta semana"; sleep 4; foto 09-abre-pelicula
 echo "--- descarga"; prefs | grep bajado; adb shell ls -la /data/data/$P/files
 echo "--- lunes 14:00"; adb shell input keyevent HOME; adb shell dumpsys alarm | grep -A4 "$P" | grep -E "LUNES|when=|origWhen" | head -6
 adb shell date 010413582027.00; sleep 8; adb shell date; prefs | grep -E "semana|peli"; adb shell date 010413592027.50; sleep 60; adb shell date; prefs; foto 10-lunes

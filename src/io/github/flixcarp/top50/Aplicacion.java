@@ -22,7 +22,7 @@ public class Aplicacion extends Application {
                 try {
                     StringWriter w = new StringWriter();
                     e.printStackTrace(new PrintWriter(w));
-                    getSharedPreferences("fallo", MODE_PRIVATE).edit().putString("fallo", "Top 50 Sensacine 1.1, " + Build.MANUFACTURER + " " + Build.MODEL + ", Android " + Build.VERSION.RELEASE + "\n\n" + w).commit();
+                    getSharedPreferences("fallo", MODE_PRIVATE).edit().putString("fallo", "Top 50 Sensacine 1.2, " + Build.MANUFACTURER + " " + Build.MODEL + ", Android " + Build.VERSION.RELEASE + "\n\n" + w).commit();
                 } catch (Throwable x) { /* no se pudo guardar */ }
                 if (antes != null) antes.uncaughtException(t, e);
             }

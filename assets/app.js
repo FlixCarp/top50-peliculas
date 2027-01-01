@@ -16,10 +16,13 @@ header{gap:6px;padding-inline:12px}header strong{font-size:22px}header button{pa
 #ul em{font-style:normal;font-size:13px;color:#1a1026;background:#ffe9cf;border-radius:4px;padding:1px 6px;margin-left:6px;white-space:nowrap}
 #vacia{padding:28px 0;color:var(--soft)}
 </style>`);
+// Dos plataformas como mucho, las mejores: las elige la app con su jerarquía
+const B=JSON.parse(App.botones());
+for(const f of F){const s=$('p-'+f.r),o=[...s.querySelectorAll('.of')];if(B[f.r-1].length)o[0].innerHTML=links(B[f.r-1]);o.slice(1).forEach(x=>x.remove())}
 let vistas=new Set(JSON.parse(App.vistas()).map(Number)),ver='todas';
 const bl=document.createElement('button');bl.textContent='Lista';$('openIdx').before(bl);
 document.body.insertAdjacentHTML('beforeend',`<dialog id="lst" aria-labelledby="lh"><div class="top"><div class="row"><h2 id="lh"></h2><button data-x>Cerrar</button></div><div id="pr" aria-hidden="true"><i></i></div><div id="fl"><button data-f="todas"></button><button data-f="no"></button><button data-f="si"></button></div></div><ul id="ul"></ul></dialog>`);
-const donde=f=>{const m=main(f),n=[...new Set(m.map(p=>p[0]))].join(', ');return !m.length?f.c||'Sin plataforma':m.some(inc)?n:m.every(p=>/^Compra/.test(p[1]))?'Compra: '+n:'Alquiler: '+n};
+const donde=f=>{const b=B[f.r-1],i=b.filter(inc),m=i.length?i:b,n=[...new Set(m.map(p=>p[0]))].join(', ');return !m.length?f.c||'Sin plataforma':m.some(inc)?n:m.every(p=>/^Compra/.test(p[1]))?'Compra: '+n:'Alquiler: '+n};
 function pintaLista(){const s=F[hoy()].r,v=vistas.size;$('lh').textContent=v===50?'Las has visto todas':`${v} de 50 vistas`;$('pr').firstChild.style.width=v*2+'%';
 for(const b of $('fl').children){b.textContent={todas:'Todas 50',no:'Por ver '+(50-v),si:'Vistas '+v}[b.dataset.f];b.setAttribute('aria-pressed',b.dataset.f===ver)}
 const l=F.filter(f=>ver==='todas'||vistas.has(f.r)===(ver==='si'));
@@ -31,7 +34,6 @@ $('fl').onclick=e=>{const b=e.target.closest('button');if(b){ver=b.dataset.f;pin
 $('ul').addEventListener('click',e=>{const a=e.target.closest('a');if(a){e.preventDefault();irA(+a.hash.slice(3))}});
 $('lst').addEventListener('click',e=>{if(e.target.closest('[data-x]'))$('lst').close()});
 window.irA=r=>{if(!F[r-1])return;$('lst').close();if($('p-'+r).hidden)apply(F);jump(r)};
-window.refrescar=()=>{vistas=new Set(JSON.parse(App.vistas()).map(Number));pintaVistas();if($('lst').open)pintaLista();dia();pw.hidden=!App.faltaWidget()};
+window.refrescar=()=>{vistas=new Set(JSON.parse(App.vistas()).map(Number));pintaVistas();if($('lst').open)pintaLista();dia()};
 window.atras=()=>{const d=[...document.querySelectorAll('dialog')].find(x=>x.open);if(d){d.close();return true}const o=document.querySelector('.film.open');if(o){o.querySelector('[data-more]').click();return true}return false};
-const pw=document.createElement('button');pw.textContent='Poner el widget en la pantalla de inicio';pw.onclick=()=>App.ponerWidget();pw.hidden=!App.faltaWidget();$('inst').after(pw);
 pintaVistas();

@@ -1,10 +1,7 @@
 package io.github.flixcarp.top50;
 
 import android.app.Activity;
-import android.appwidget.AppWidgetManager;
 import android.content.ActivityNotFoundException;
-import android.content.ComponentName;
-import android.content.Context;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
@@ -130,17 +127,6 @@ public class Principal extends Activity {
         @JavascriptInterface public int semana() { return Datos.actual(Principal.this); }
         @JavascriptInterface public String vistas() { return new JSONArray(Datos.vistas(Principal.this)).toString(); }
         @JavascriptInterface public void vista(int r, boolean si) { Datos.marcar(Principal.this, r, si); Widget.pintar(Principal.this); }
-        @JavascriptInterface public boolean faltaWidget() { return Widget.ids(Principal.this).length == 0 && anclar(false); }
-        @JavascriptInterface public void ponerWidget() { anclar(true); }
-    }
-
-    // requestPinAppWidget es posterior a la API con la que se compila: se llama por su nombre
-    private boolean anclar(boolean hazlo) {
-        try {
-            AppWidgetManager m = AppWidgetManager.getInstance(this);
-            if (!(Boolean) AppWidgetManager.class.getMethod("isRequestPinAppWidgetSupported").invoke(m)) return false;
-            if (hazlo) AppWidgetManager.class.getMethod("requestPinAppWidget", ComponentName.class, Bundle.class, android.app.PendingIntent.class).invoke(m, new ComponentName((Context) this, Widget.class), null, null);
-            return true;
-        } catch (Exception e) { return false; }
+        @JavascriptInterface public String botones() { return Datos.botones(Principal.this).toString(); }
     }
 }

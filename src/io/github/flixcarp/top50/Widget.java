@@ -57,8 +57,9 @@ public class Widget extends AppWidgetProvider {
     static RemoteViews vista(Context c, int w, int h) {
         RemoteViews v = new RemoteViews(c.getPackageName(), R.layout.widget);
         int r = Datos.actual(c);
-        boolean vista = Datos.vistas(c).contains("" + r);
-        JSONArray f = Datos.ficha(c, r), sitio = Datos.agenda(c).optJSONArray("pelis").optJSONArray(r - 1), botones = sitio.optJSONArray(1);
+        JSONArray f = Datos.ficha(c, r);
+        org.json.JSONObject ficha = Datos.peliculas(c).optJSONObject(r - 1);
+        String[][] sitios = Datos.enlaces(Datos.dos(ficha.optJSONArray("p"), Datos.jerarquia(c)));
         String titulo = f.optString(0), sobre = f.optString(1);
         int acento = Color.parseColor(f.optString(2)), fondo = Color.parseColor(f.optString(3));
         Typeface fina = Typeface.create("sans-serif", Typeface.NORMAL), negra = Typeface.create("sans-serif-condensed", Typeface.BOLD);
@@ -89,32 +90,22 @@ public class Widget extends AppWidgetProvider {
         poner(v, R.id.sobre, sobre, 13 * e, 0xdbffffff);
         v.setViewVisibility(R.id.sobre, con ? View.VISIBLE : View.GONE);
 
-        // Los botones que caben en una línea. «Vista» está siempre.
-        float queda = w - 2 * mx;
-        String marca = vista ? "✓ Vista" : "Marcar vista";
-        float pv = ancho(marca, negra, 14 * e) + 26;
-        int n = Math.min(2, botones.length());
-        String[] nombres = new String[n];
-        for (int i = 0; i < n; i++) nombres[i] = botones.optJSONArray(i).optString(0);
-        if (n > 0 && ancho(nombres[0], negra, 14 * e) + 32 + pv > queda) nombres[0] = nombres[0].replaceAll(" en .*$| Plus\\+$", "");
-        if (!vista && ancho(n > 0 ? nombres[0] : sitio.optString(0), negra, 14 * e) + 32 + pv > queda) { marca = "Vista"; pv = ancho(marca, negra, 14 * e) + 26; }
-        if (ancho(n > 0 ? nombres[0] : sitio.optString(0), negra, 14 * e) + 32 + pv > queda) { marca = "✓"; pv = ancho(marca, negra, 14 * e) + 30; }
-        if (n == 2 && ancho(nombres[0], negra, 14 * e) + ancho(nombres[1], negra, 14 * e) + 62 + pv > queda) n = 1;
+        // Solo el nombre de la plataforma, que se toca para abrirla. Dos si caben.
+        float queda = w - 2 * mx, letra = 16 * e;
+        int n = sitios.length;
+        if (n > 0 && ancho(sitios[0][0], negra, letra) > queda) sitios[0][0] = sitios[0][0].replaceAll("^(Alquilar|Comprar) en ", "");
+        if (n == 2 && ancho(sitios[0][0], negra, letra) + ancho(sitios[1][0], negra, letra) + 22 > queda) n = 1;
         int[] huecos = {R.id.p1, R.id.p2};
         for (int i = 0; i < 2; i++) {
             v.setViewVisibility(huecos[i], i < n ? View.VISIBLE : View.GONE);
             if (i >= n) continue;
-            poner(v, huecos[i], nombres[i], 14 * e, fondo);
-            Intent a = new Intent(Intent.ACTION_VIEW, Uri.parse(botones.optJSONArray(i).optString(1))).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            poner(v, huecos[i], sitios[i][0], letra, Color.WHITE);
+            Intent a = new Intent(Intent.ACTION_VIEW, Uri.parse(sitios[i][1])).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
             v.setOnClickPendingIntent(huecos[i], PendingIntent.getActivity(c, 10 + i, a, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
-            v.setContentDescription(huecos[i], "Abrir " + titulo + " en " + nombres[i]);
+            v.setContentDescription(huecos[i], "Abrir " + titulo + ": " + sitios[i][0]);
         }
         v.setViewVisibility(R.id.donde, n == 0 ? View.VISIBLE : View.GONE);
-        poner(v, R.id.donde, sitio.optString(0), 14 * e, Color.WHITE);
-        poner(v, R.id.vista, marca, 14 * e, Color.WHITE);
-        v.setInt(R.id.vista, "setBackgroundResource", vista ? R.drawable.pastilla_vista : R.drawable.pastilla_hueca);
-        v.setContentDescription(R.id.vista, vista ? titulo + ", vista. Quitar la marca" : "Marcar " + titulo + " como vista");
-        v.setOnClickPendingIntent(R.id.vista, Avisos.alternar(c, r, !vista));
+        poner(v, R.id.donde, ficha.optString("c").startsWith("Solo en cines") ? "Solo en cines" : "Sin plataforma aún", 14 * e, 0xdbffffff);
         Intent abrir = new Intent(c, Principal.class).setData(Uri.parse("top50://pelicula/" + r)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
         v.setOnClickPendingIntent(android.R.id.background, PendingIntent.getActivity(c, 3, abrir, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
         v.setImageViewBitmap(R.id.escena, escena(c, r, w, h, lado, fondo));
