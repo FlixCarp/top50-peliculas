@@ -1,0 +1,122 @@
+restarting adbd as root
+Performing Streamed Install
+Success
+Starting: Intent { cmp=io.github.flixcarp.top50/.Principal }
+Status: ok
+LaunchState: COLD
+Activity: io.github.flixcarp.top50/.Principal
+TotalTime: 1769
+WaitTime: 1855
+Complete
+4673
+ABIERTA
+NO ENCUENTRO: Lista
+
+NO ENCUENTRO: Resurrection: vista
+text="Top 50 Sensacine" text="Top 50" text="Lista" text="Buscar" text="Ruleta" text="Las 50 mejores películas de 2026" text="El top de SensaCine, del número 1 al 50. Baja para recorrerlo, o deja que la ruleta elija por ti. Cada película enlaza con las plataformas donde verla en España." content-desc="Película de la semana Obsession" text="Película de la semana" text="Obsession" content-desc="Empezar por la número 1" text="Empezar por la número 1" text="Ruleta" text="1" text="Puedes verlo todo" text="De Nathan Fielder y Lance Oppenheim" text="Medalla de oro del año. Documental y experimento psicológico en torno a Elizabeth Holmes (con Amanda Seyfried) en la línea de F for Fake y Close-Up." text="Solo en cines, desde el 25 de diciembre" text="Saber más" content-desc="Ver crítica" text="Ver crítica" text="Marcar como vista" text="2" text="Wildwood: El bosque salvaje" text="De Travis Knight" text="Obra cumbre de la animación artesanal en stop-motion de Laika tras 15 años de desarrollo; fantasía oscura y épica a la altura de Ghibli." text="Solo en cines, desde el 23 de octubre" text="Saber más" content-desc="Ver crítica" text="Ver crítica" 
+    <boolean name="recargar" value="false" />
+    <long name="bajado" value="1798831033255" />
+    <set name="propuestas">
+        <string>14</string>
+    </set>
+    <int name="semana" value="0" />
+    <int name="peli" value="14" />
+NO ENCUENTRO: Buscar
+text="Fri, Jan 1" content-desc="Fri, Jan 1" text="Gmail" content-desc="Gmail" text="Photos" content-desc="Photos" text="YouTube" content-desc="YouTube" content-desc="Home" text="Phone" content-desc="Phone" text="Messages" content-desc="Messages" text="Chrome" content-desc="Chrome" text="Top 50 Sensacine" content-desc="Predicted app: Top 50 Sensacine" content-desc="Search" content-desc="Google app" content-desc="Voice search" content-desc="Google Lens" 
+--- widget
+Performing Streamed Install
+Success
+Starting: Intent { cmp=io.github.flixcarp.top50/.Prueba }
+toco Add to home|Add automatically en 831,2253
+bounds="[57,223][771,809]" bounds="[57,223][771,809]" bounds="[57,223][771,809]" bounds="[109,265][415,370]" text="14" bounds="[109,265][199,370]" text="Esta semana" bounds="[220,297][415,337]" text="Obsession" bounds="[109,370][758,467]" text="Un objeto maldito vuelve el deseo pesadilla." bounds="[109,467][771,597]" bounds="[109,597][771,672]" bounds="[109,672][396,767]" text="SkyShowtime" content-desc="Abrir Obsession: SkyShowtime" bounds="[109,672][338,767]" 
+toco Abrir  en 223,719
+    topResumedActivity=ActivityRecord{8a4d369 u0 com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity t12}
+  ResumedActivity: ActivityRecord{8a4d369 u0 com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity t12}
+toco Esta semana en 317,317
+--- descarga
+    <long name="bajado" value="1798831033255" />
+total 996
+drwxrwx--x 2 u0_a192 u0_a192   4096 2027-01-01 20:17 .
+drwx------ 8 u0_a192 u0_a192   4096 2027-01-01 20:17 ..
+-rw------- 1 u0_a192 u0_a192  21670 2027-01-01 20:17 disponibilidad.json
+-rw------- 1 u0_a192 u0_a192 955693 2027-01-01 20:17 index.html
+-rw------- 1 u0_a192 u0_a192   4679 2027-01-01 20:17 semana.json
+--- lunes 14:00
+    RTC_WAKEUP #48: Alarm{98dc64c type 0 origWhen 1799067601000 whenElapsed 236625701 io.github.flixcarp.top50}
+      tag=*walarm*:io.github.flixcarp.top50.LUNES
+      type=RTC_WAKEUP origWhen=2027-01-04 13:00:01.000 window=+1h0m0s0ms repeatInterval=0 count=0 flags=0x20
+    ELAPSED_WAKEUP #49: Alarm{8fd2b9b type 2 origWhen 315360051672 whenElapsed 315360051672 com.google.android.gms}
+      type=ELAPSED_WAKEUP origWhen=+3649d23h58m28s8ms window=+1h0m0s0ms repeatInterval=0 count=0 flags=0x0
+Mon Jan  4 13:58:00 CET 2027
+Mon Jan  4 13:58:08 CET 2027
+    <int name="semana" value="0" />
+    <int name="peli" value="14" />
+Mon Jan  4 13:59:50 CET 2027
+Mon Jan  4 14:00:50 CET 2027
+    <boolean name="recargar" value="false" />
+    <long name="bajado" value="1799067609634" />
+    <set name="propuestas">
+        <string>14</string>
+        <string>32</string>
+    </set>
+    <int name="semana" value="1" />
+    <int name="peli" value="32" />
+--- sin conexion
+Starting: Intent { cmp=io.github.flixcarp.top50/.Principal }
+Status: ok
+LaunchState: COLD
+Activity: io.github.flixcarp.top50/.Principal
+TotalTime: 805
+WaitTime: 809
+Complete
+--- errores
+01-01 20:17:45.689  5321  5321 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-01 20:17:46.305   525   553 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.google.android.settings.intelligence/com.google.android.settings.intelligence.modules.batterywidget.impl.BatteryAppWidgetProvider} won't be persisted.
+01-01 20:17:46.892  5321  5321 D AndroidRuntime: Shutting down VM
+01-01 20:17:51.086  4711  4711 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+01-01 20:17:52.485  1079  1117 W ResourcesManager: 	at android.appwidget.AppWidgetProviderInfo.loadLabel(AppWidgetProviderInfo.java:403)
+01-01 20:17:52.485  1079  1117 W ResourcesManager: 	at com.android.launcher3.widget.LauncherAppWidgetProviderInfo.getLabel(SourceFile:2)
+01-01 20:17:52.485  1079  1117 W ResourcesManager: 	at com.android.launcher3.widget.LauncherAppWidgetProviderInfo.getLabel(SourceFile:1)
+01-01 20:17:52.488  1079  1117 E ResourcesManager: 	at android.appwidget.AppWidgetProviderInfo.loadLabel(AppWidgetProviderInfo.java:403)
+01-01 20:17:52.488  1079  1117 E ResourcesManager: 	at com.android.launcher3.widget.LauncherAppWidgetProviderInfo.getLabel(SourceFile:2)
+01-01 20:17:52.488  1079  1117 E ResourcesManager: 	at com.android.launcher3.widget.LauncherAppWidgetProviderInfo.getLabel(SourceFile:1)
+01-01 20:17:52.622  1079  1116 W ResourcesManager: 	at android.appwidget.AppWidgetProviderInfo.loadDrawable(AppWidgetProviderInfo.java:558)
+01-01 20:17:52.622  1079  1116 W ResourcesManager: 	at android.appwidget.AppWidgetProviderInfo.loadPreviewImage(AppWidgetProviderInfo.java:447)
+01-01 20:17:52.622  1079  1116 E ResourcesManager: 	at android.appwidget.AppWidgetProviderInfo.loadDrawable(AppWidgetProviderInfo.java:558)
+01-01 20:17:52.622  1079  1116 E ResourcesManager: 	at android.appwidget.AppWidgetProviderInfo.loadPreviewImage(AppWidgetProviderInfo.java:447)
+01-01 20:17:56.880  5562  5562 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+01-01 20:17:56.898  5562  5562 I AndroidRuntime: Using default boot image
+01-01 20:17:56.898  5562  5562 I AndroidRuntime: Leaving lock profiling enabled
+01-01 20:17:57.066  5562  5562 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-01 20:17:58.139  5562  5562 D AndroidRuntime: Shutting down VM
+01-01 20:17:59.145   525  2111 I AppWidgetServiceImpl: Bound widget 2 to provider ProviderId{user:0, app:10192, cmp:ComponentInfo{io.github.flixcarp.top50/io.github.flixcarp.top50.Widget}}
+01-01 20:17:59.148  1079  1117 D ItemInstallQueue: Adding PendingInstallShortcutInfo to queue. Attached info: LauncherAppWidgetInfo(id=-1 type=WIDGET container=# com.android.launcher3.logger.LauncherAtom$ContainerInfo@7bc6f targetComponent=ComponentInfo{io.github.flixcarp.top50/io.github.flixcarp.top50.Widget} screen=-1 cell(-1,-1) span(3,2) minSpan(2,2) rank=0 user=UserHandle{0} title=null providerName=ComponentInfo{io.github.flixcarp.top50/io.github.flixcarp.top50.Widget} appWidgetId=2)
+01-01 20:18:04.204  1079  1117 D AddWorkspaceItemsTask: Adding item info to workspace: LauncherAppWidgetInfo(id=7 type=WIDGET container=# com.android.launcher3.logger.LauncherAtom$ContainerInfo@21a259b targetComponent=ComponentInfo{io.github.flixcarp.top50/io.github.flixcarp.top50.Widget} screen=1 cell(0,0) span(3,2) minSpan(2,2) rank=0 user=UserHandle{0} title=null providerName=ComponentInfo{io.github.flixcarp.top50/io.github.flixcarp.top50.Widget} appWidgetId=2)
+01-01 20:18:04.332  1079  1079 I LauncherAppWidgetHostView: App widget created with id: 2
+01-01 20:18:04.332  1079  1079 I LauncherAppWidgetHostView: App widget with id: 2 loaded
+01-01 20:18:07.055   525   553 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.google.android.googlequicksearchbox/com.google.android.googlequicksearchbox.SearchWidgetProvider} won't be persisted.
+01-01 20:18:07.055   525   553 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.google.android.googlequicksearchbox/com.google.android.apps.gsa.staticplugins.smartspace.widget.SmartspaceWidgetProvider} won't be persisted.
+01-01 20:18:11.722  6079  6079 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+01-01 20:18:11.731  6079  6079 I AndroidRuntime: Using default boot image
+01-01 20:18:11.731  6079  6079 I AndroidRuntime: Leaving lock profiling enabled
+01-01 20:18:11.877  6079  6079 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-01 20:18:13.698  6079  6079 D AndroidRuntime: Shutting down VM
+01-01 20:18:13.711  6079  6170 I AndroidRuntime: NOTE: attach of thread 'binder:6079_3' failed
+01-01 20:18:14.709  6198  6198 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+01-01 20:18:14.712  6198  6198 I AndroidRuntime: Using default boot image
+01-01 20:18:14.712  6198  6198 I AndroidRuntime: Leaving lock profiling enabled
+01-01 20:18:14.799  6198  6198 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-01 20:18:15.842  6198  6198 D AndroidRuntime: Shutting down VM
+01-01 20:18:18.283  1079  1079 I LauncherAppWidgetHostView: App widget created with id: 2
+01-01 20:18:18.283  1079  1079 I LauncherAppWidgetHostView: App widget with id: 2 loaded
+01-01 20:18:20.199   525   553 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.android.chrome/org.chromium.chrome.browser.quickactionsearchwidget.QuickActionSearchWidgetProvider$QuickActionSearchWidgetProviderSearch} won't be persisted.
+01-01 20:18:20.199   525   553 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.android.chrome/org.chromium.chrome.browser.quickactionsearchwidget.QuickActionSearchWidgetProvider$QuickActionSearchWidgetProviderDino} won't be persisted.
+01-01 20:18:20.199   525   553 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.android.chrome/com.google.android.apps.chrome.appwidget.bookmarks.BookmarkThumbnailWidgetProvider} won't be persisted.
+01-01 20:18:20.199   525   553 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.android.chrome/org.chromium.chrome.browser.searchwidget.SearchWidgetProvider} won't be persisted.
+01-01 20:18:28.250  6499  6499 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+01-01 20:18:28.297  6499  6499 I AndroidRuntime: Using default boot image
+01-01 20:18:28.297  6499  6499 I AndroidRuntime: Leaving lock profiling enabled
+01-01 20:18:28.562  6499  6499 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+01-01 20:18:29.721  6499  6499 D AndroidRuntime: Shutting down VM
+01-04 13:58:02.198   525   553 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.google.android.apps.wellbeing/com.google.android.apps.wellbeing.widget.screentime.ScreenTimeWidgetProviderReceiver_Receiver} won't be persisted.
+01-04 14:00:09.635  5452  6850 I Top50   : Novedades al dia, cambia=false
